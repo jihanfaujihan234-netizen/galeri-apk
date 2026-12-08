@@ -1,9 +1,12 @@
-import type * as MediaLibrary from 'expo-media-library';
+import type { Album, AssetInfo } from 'expo-media-library';
 
-export type MediaAsset = MediaLibrary.Asset;
+export type MediaAsset = AssetInfo;
 
 export interface AlbumItem {
-  album: MediaLibrary.Album;
+  id: string;
+  title: string;
+  assetCount: number;
+  album: Album;
   coverUri: string | null;
 }
 

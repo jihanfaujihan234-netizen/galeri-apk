@@ -1,8 +1,8 @@
 /**
  * Format video duration in seconds to MM:SS or HH:MM:SS.
  */
-export function formatDuration(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds <= 0) {
+export function formatDuration(seconds: number | null | undefined): string {
+  if (!seconds || !Number.isFinite(seconds) || seconds <= 0) {
     return '0:00';
   }
   const totalSeconds = Math.floor(seconds);
@@ -19,12 +19,13 @@ export function formatDuration(seconds: number): string {
 }
 
 /**
- * Format Unix timestamp (ms) into a readable Indonesian date string.
+ * Format Unix timestamp (seconds or ms) into a readable Indonesian date string.
  */
-export function formatDate(timestampMs: number): string {
-  if (!timestampMs) return '-';
+export function formatDate(timestamp: number | null | undefined): string {
+  if (!timestamp) return '-';
+  const ms = timestamp < 1e12 ? timestamp * 1000 : timestamp;
   try {
-    return new Date(timestampMs).toLocaleDateString('id-ID', {
+    return new Date(ms).toLocaleDateString('id-ID', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -32,6 +33,6 @@ export function formatDate(timestampMs: number): string {
       minute: '2-digit',
     });
   } catch {
-    return new Date(timestampMs).toISOString().slice(0, 16).replace('T', ' ');
+    return new Date(ms).toISOString().slice(0, 16).replace('T', ' ');
   }
 }
